@@ -12,7 +12,7 @@ unset DOCKER_CONTEXT DOCKER_TLS_VERIFY DOCKER_CERT_PATH
 export DOCKER_HOST="unix://$TMP/no-daemon"
 mkdir -p "$TMP/bin" "$TMP/fallback" "$TMP/work" "$HOME" "$DOCKER_CONFIG" "$STATE"
 ln -s "$REPO/docker" "$TMP/work/docker"
-export PATH="$TMP/bin:$TMP/fallback:$PATH" GPU=cpu HEADLESS=1
+export PATH="$TMP/bin:$TMP/fallback:$PATH" GPU=cpu HEADLESS=1 VESTA_DISPLAY_STABILIZE=0
 unset VESTA_IMAGE DOCKER_EXTRA NAME
 export VESTA_MODELS="$HOME/models"
 mkdir -p "$VESTA_MODELS"
