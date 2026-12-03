@@ -95,7 +95,21 @@
         <axis xyz="0 1 0"/>
     </joint>
 
-    <!-- No lidar: the VLP-16 was removed from the simulation (camera-only perception test). -->
+    <!-- VLP-16: 103.3 mm diameter x 71.7 mm, on the roof. sensorsSlotTop is at
+         (2, 0, 1.45); the device translation (-1.29, 0, -0.07) puts it at (0.71, 0, 1.38)
+         in the vehicle frame. -->
+    <link name="lidar_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.0517" length="0.0717"/>
+            </geometry>
+        </visual>
+    </link>
+    <joint name="lidar_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="lidar_link"/>
+        <origin xyz="0.71 0 1.38" rpy="0 0 0"/>
+    </joint>
 
     <!-- Continental radar-21 radar: ~32x90x70mm box, 1.05m above ground (0.65m
          above base_link), 1m forward of base_link, on the vehicle centerline. -->
@@ -150,30 +164,26 @@
         <origin xyz="0 0 -0.108" rpy="0 0 0"/>
     </joint>
 
-    <!-- Stereo pair (Webots only so far): baseline 0.20 m, windshield mount (the former single RGB camera was removed: the left stereo camera is the perception camera). *_link are body axes
-         (x forward); *_optical_frame is the pinhole frame (z forward, x right, y down) the images are stamped in. -->
-    <link name="stereo_left_link"/>
-    <joint name="stereo_left_joint" type="fixed">
+    <!-- Forward camera at the interior rear-view mirror: centerline, top of the
+         windshield. sensorsSlotFront is at (4, 0, 0.45); device translation
+         (-2.55, 0, 0.70) puts the camera at (1.45, 0, 1.15). camera_optical_frame
+         is the pinhole frame (z forward, x right, y down). -->
+    <link name="camera_link">
+        <visual>
+            <geometry>
+                <box size="0.04 0.03 0.03"/>
+            </geometry>
+        </visual>
+    </link>
+    <joint name="camera_joint" type="fixed">
         <parent link="base_link"/>
-        <child link="stereo_left_link"/>
-        <origin xyz="1.55 0.10 1.05" rpy="0 0 0"/>
+        <child link="camera_link"/>
+        <origin xyz="1.45 0 1.15" rpy="0 0 0"/>
     </joint>
-    <link name="stereo_left_optical_frame"/>
-    <joint name="stereo_left_optical_joint" type="fixed">
-        <parent link="stereo_left_link"/>
-        <child link="stereo_left_optical_frame"/>
-        <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
-    </joint>
-    <link name="stereo_right_link"/>
-    <joint name="stereo_right_joint" type="fixed">
-        <parent link="base_link"/>
-        <child link="stereo_right_link"/>
-        <origin xyz="1.55 -0.10 1.05" rpy="0 0 0"/>
-    </joint>
-    <link name="stereo_right_optical_frame"/>
-    <joint name="stereo_right_optical_joint" type="fixed">
-        <parent link="stereo_right_link"/>
-        <child link="stereo_right_optical_frame"/>
+    <link name="camera_optical_frame"/>
+    <joint name="camera_optical_joint" type="fixed">
+        <parent link="camera_link"/>
+        <child link="camera_optical_frame"/>
         <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
     </joint>
 
@@ -187,22 +197,22 @@
                 <frameName>gps_link</frameName>
             </ros>
         </device>
-        <device reference="stereo_left_camera" type="Camera">
+        <device reference="camera" type="Camera">
             <ros>
                 <enabled>true</enabled>
                 <alwaysOn>true</alwaysOn>
-                <updateRate>30</updateRate>
-                <topicName>/stereo_raw/left</topicName>
-                <frameName>stereo_left_optical_frame</frameName>
+                <updateRate>15</updateRate>
+                <topicName>/camera/image_raw</topicName>
+                <frameName>camera_optical_frame</frameName>
             </ros>
         </device>
-        <device reference="stereo_right_camera" type="Camera">
+        <device reference="lidar" type="Lidar">
             <ros>
                 <enabled>true</enabled>
                 <alwaysOn>true</alwaysOn>
-                <updateRate>30</updateRate>
-                <topicName>/stereo_raw/right</topicName>
-                <frameName>stereo_right_optical_frame</frameName>
+                <updateRate>10</updateRate>
+                <topicName>/vesta/lidar</topicName>
+                <frameName>lidar_link</frameName>
             </ros>
         </device>
 

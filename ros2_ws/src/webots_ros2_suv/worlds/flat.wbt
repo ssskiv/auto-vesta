@@ -1,0 +1,116 @@
+#VRML_SIM R2023b utf8
+# Flat pad for controller and planner checks. Same car and sensors as robocross.
+# The car spawns in the -x/-y corner facing +x; tools/controller_bench.py teleports it to the start of each lane.
+# Teleport poses are in the driver's frame: the GPS antenna at spawn is (0, 0), axes as the world.
+# The obstacle sits on the `avoid` lane at teleport (15, 55) = world (-14.6, 25).
+
+EXTERNPROTO "../protos/webots/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "../protos/webots/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "../protos/webots/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "../protos/webots/projects/objects/solids/protos/SolidBox.proto"
+EXTERNPROTO "../protos/LadaVesta.proto"
+
+WorldInfo {
+  basicTimeStep 24
+  FPS 30
+  contactProperties [
+    ContactProperties {
+      slideSound "../protos/webots/projects/default/worlds/sounds/slide.wav"
+      rollSound "../protos/webots/projects/default/worlds/sounds/roll.wav"
+      bumpSound "../protos/webots/projects/default/worlds/sounds/bump.wav"
+      coulombFriction [ 8 ]
+      softCFM 1e-05
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.35 0.35 0.87 1.7
+  position -30 -55 45
+  follow "vesta"
+  followType "Pan and Tilt Shot"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 80 80
+  floorTileSize 10 10
+  floorAppearance PBRAppearance {
+    baseColor 0.42 0.42 0.4
+    roughness 1
+    metalness 0
+  }
+  wallHeight 0.6
+}
+DEF Vesta1 LadaVesta {
+  translation -30 -30 0.4
+  rotation 0 0 1 0
+  name "vesta"
+  controller "<extern>"
+  supervisor TRUE
+  sensorsSlotFront [
+    Camera {
+      translation -2.55 0 0.70
+      rotation 0 0 1 0
+      name "camera"
+      width 640
+      height 360
+      fieldOfView 1.0
+      near 0.1
+    }
+  ]
+  sensorsSlotTop [
+    Lidar {
+      translation -1.29 0 -0.07
+      rotation 0 0 1 0
+      name "lidar"
+      type "rotating"
+      horizontalResolution 450
+      fieldOfView 6.283185307
+      verticalFieldOfView 0.5236
+      numberOfLayers 16
+      near 0.05
+      minRange 0.3
+      maxRange 30
+    }
+    GPS {
+      translation -1.6 0 -0.27
+      name "gps"
+    }
+  ]
+  sensorsSlotCenter [
+    # Physics is required: without it the Gyro reports zero angular velocity.
+    Solid {
+      translation -0.3 0 0.5
+      physics Physics {
+        density -1
+        mass 0.2
+      }
+      boundingObject Box {
+        size 0.0574 0.0428 0.0235
+      }
+      children [
+        InertialUnit { name "imu" }
+        Gyro { name "imu_gyro" }
+        Accelerometer { name "imu_accelerometer" }
+      ]
+      name "imu_box"
+    }
+  ]
+}
+SolidBox {
+  translation -14.6 25 0.5
+  name "obstacle"
+  size 0.8 0.8 1.0
+  appearance PBRAppearance {
+    baseColor 0.85 0.2 0.05
+    roughness 0.6
+    metalness 0
+  }
+}
+DEF REFEREE Robot {
+  name "referee"
+  controller "<extern>"
+  supervisor TRUE
+}

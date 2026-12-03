@@ -1,0 +1,98 @@
+[
+  {
+    "name": "straight",
+    "goal": [
+      9.775715787556315,
+      -4.438276363064899,
+      -0.010291159876897993
+    ],
+    "reached": false,
+    "status": null,
+    "cross_track_p95": 0.16014255413589393,
+    "vx_mean": 1.0436235596157752,
+    "vx_step_p95": 1.5624999999999398,
+    "wz_step_p95": 0.5208333333333521,
+    "negative_vx": 0,
+    "cmd_samples": 601,
+    "footprint_lethal_hits": 20,
+    "footprint_samples": 1144,
+    "path": {
+      "length": 36.353931777635374,
+      "heading_jump_p95": 0.08727472799521507,
+      "min_radius": 3.5952267644151346,
+      "straight_span": 17.76288291362719
+    }
+  },
+  {
+    "name": "arc8",
+    "goal": [
+      2.864143119640743,
+      -1.7018297311881674,
+      0.9732866360499655
+    ],
+    "reached": false,
+    "status": null,
+    "cross_track_p95": 0.18484475786914562,
+    "vx_mean": 1.0307655134257057,
+    "vx_step_p95": 1.5624999999999398,
+    "wz_step_p95": 0.5208333333333905,
+    "negative_vx": 0,
+    "cmd_samples": 596,
+    "footprint_lethal_hits": 0,
+    "footprint_samples": 1184,
+    "path": {
+      "length": 34.989318163749374,
+      "heading_jump_p95": 0.0872532621322164,
+      "min_radius": 3.9999999999997815,
+      "straight_span": 24.20330592002259
+    }
+  },
+  {
+    "name": "arc5",
+    "goal": [
+      2.027643069861486,
+      -2.0688040640996133,
+      0.9841383983351712
+    ],
+    "reached": false,
+    "status": null,
+    "cross_track_p95": 0.10954765054492446,
+    "vx_mean": 0.8733647332199533,
+    "vx_step_p95": 1.5624999999999398,
+    "wz_step_p95": 0.5208333333334678,
+    "negative_vx": 0,
+    "cmd_samples": 592,
+    "footprint_lethal_hits": 0,
+    "footprint_samples": 1168,
+    "path": {
+      "length": 34.91536820220972,
+      "heading_jump_p95": 0.08713626629725056,
+      "min_radius": 3.9999999999999147,
+      "straight_span": 19.768662363618528
+    }
+  },
+  {
+    "name": "avoid",
+    "goal": [
+      11.77871826714156,
+      1.1305248963403423,
+      -0.04041912251801793
+    ],
+    "reached": false,
+    "status": null,
+    "cross_track_p95": 0.7391493722888652,
+    "vx_mean": 0.6147034931906825,
+    "vx_step_p95": 1.041666666666628,
+    "wz_step_p95": 0.5208333333333135,
+    "negative_vx": 0,
+    "cmd_samples": 706,
+    "footprint_lethal_hits": 51,
+    "footprint_samples": 5552,
+    "path": {
+      "length": 40.47886448135769,
+      "heading_jump_p95": 0.08701494607595084,
+      "min_radius": 3.78464162708342,
+      "straight_span": 5.126402323579865
+    }
+  }
+]

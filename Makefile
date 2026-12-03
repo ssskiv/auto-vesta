@@ -111,9 +111,6 @@ elif command -v xhost >/dev/null 2>&1; then
     # RU: xhost открывает доступ к X-серверу для локальных контейнеров, иначе окно Webots не откроется.
     # EN: xhost grants X server access to local containers, otherwise the Webots window cannot open.
     xhost +local:docker >/dev/null 2>&1 || xhost +local:root >/dev/null 2>&1 || true
-    # RU: внешний монитор на NVIDIA выше 120 Гц теряет HDMI, когда GPU просыпается на старте Webots.
-    # EN: an external NVIDIA monitor above 120 Hz loses HDMI when the GPU wakes as Webots starts.
-    "$(CURDIR)/docker/stabilize-display.sh" || true
 else
     say "RU: Нет xhost, окно может не открыться: apt install x11-xserver-utils"
     say "EN: xhost missing, the window may not open: apt install x11-xserver-utils"

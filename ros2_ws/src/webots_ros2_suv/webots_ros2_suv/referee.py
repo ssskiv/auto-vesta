@@ -431,13 +431,19 @@ def main():
         elif tn == 'SolidBox':
             fence.append(box_of(n, n.getField('size').getSFVec3f()))
     barrier = sup.getFromDef('Barrier')
-    ch = barrier.getField('children')
-    for k in range(ch.getCount()):
-        n = ch.getMFNode(k)
-        bo = n.getField('boundingObject').getSFNode()
-        if bo is not None and bo.getTypeName() == 'Box':
-            fence.append(box_of(n, bo.getField('size').getSFVec3f()))
+    if barrier is not None:
+        ch = barrier.getField('children')
+        for k in range(ch.getCount()):
+            n = ch.getMFNode(k)
+            bo = n.getField('boundingObject').getSFNode()
+            if bo is not None and bo.getTypeName() == 'Box':
+                fence.append(box_of(n, bo.getField('size').getSFVec3f()))
     car = sup.getFromDef('Vesta1')
+    if 'WinderStart' not in gates or 'WinderFinish' not in gates or car is None:
+        print('referee: no track gates, idle', flush=True)
+        while sup.step(dt_ms) != -1:
+            pass
+        return 0
     spawn = tuple(car.getPosition()[:2])
     map_yaml = os.environ.get('REFEREE_MAP') or os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(sup.getWorldPath()))), 'maps', MAP_YAML)

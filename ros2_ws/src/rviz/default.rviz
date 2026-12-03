@@ -1,33 +1,5 @@
 Panels:
-  - Class: rviz_common/Displays
-    Help Height: 78
-    Name: Displays
-    Property Tree Widget:
-      Expanded:
-        - /Global Options1
-        - /Status1
-        - /Perception clouds1
-        - /Perception clouds1/contour boundary1
-      Splitter Ratio: 0.5
-    Tree Height: 476
-  - Class: rviz_common/Selection
-    Name: Selection
-  - Class: rviz_common/Tool Properties
-    Expanded:
-      - /2D Goal Pose1
-      - /Publish Point1
-    Name: Tool Properties
-    Splitter Ratio: 0.5899999737739563
-  - Class: rviz_common/Views
-    Expanded:
-      - /Current View1
-    Name: Views
-    Splitter Ratio: 0.5
-  - Class: rviz_common/Time
-    Experimental: false
-    Name: Time
-    SyncMode: 0
-    SyncSource: geometric (depth obstacles)
+  []
 Visualization Manager:
   Class: ""
   Displays:
@@ -67,78 +39,6 @@ Visualization Manager:
         Expand Link Details: false
         Expand Tree: false
         Link Tree Style: Links in Alphabetic Order
-        base_footprint:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        base_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        body_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        front_left_steer_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        front_left_wheel_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        front_right_steer_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        front_right_wheel_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        gps_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        imu_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        radar_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        rear_left_wheel_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        rear_right_wheel_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-          Value: true
-        stereo_left_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        stereo_left_optical_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        stereo_right_link:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
-        stereo_right_optical_frame:
-          Alpha: 1
-          Show Axes: false
-          Show Trail: false
       Mass Properties:
         Inertia: false
         Mass: false
@@ -152,77 +52,13 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: true
-        base_footprint:
-          Value: true
-        base_link:
-          Value: true
-        body_link:
-          Value: true
-        front_left_steer_link:
-          Value: true
-        front_left_wheel_link:
-          Value: true
-        front_right_steer_link:
-          Value: true
-        front_right_wheel_link:
-          Value: true
-        gps_link:
-          Value: true
-        imu_link:
-          Value: true
-        map:
-          Value: true
-        odom:
-          Value: true
-        radar_link:
-          Value: true
-        rear_left_wheel_link:
-          Value: true
-        rear_right_wheel_link:
-          Value: true
-        stereo_left_link:
-          Value: true
-        stereo_left_optical_frame:
-          Value: true
-        stereo_right_link:
-          Value: true
-        stereo_right_optical_frame:
-          Value: true
       Marker Scale: 2
       Name: TF
       Show Arrows: false
       Show Axes: true
       Show Names: false
       Tree:
-        map:
-          odom:
-            base_link:
-              base_footprint:
-                {}
-              body_link:
-                {}
-              front_left_steer_link:
-                front_left_wheel_link:
-                  {}
-              front_right_steer_link:
-                front_right_wheel_link:
-                  {}
-              gps_link:
-                {}
-              imu_link:
-                {}
-              radar_link:
-                {}
-              rear_left_wheel_link:
-                {}
-              rear_right_wheel_link:
-                {}
-              stereo_left_link:
-                stereo_left_optical_frame:
-                  {}
-              stereo_right_link:
-                stereo_right_optical_frame:
-                  {}
+        {}
       Update Interval: 0
       Value: true
     - Alpha: 0.3499999940395355
@@ -354,7 +190,7 @@ Visualization Manager:
           Max Intensity: 4096
           Min Color: 0; 0; 0
           Min Intensity: 0
-          Name: geometric (depth obstacles)
+          Name: lidar
           Position Transformer: XYZ
           Selectable: true
           Size (Pixels): 3
@@ -366,7 +202,7 @@ Visualization Manager:
             Filter size: 10
             History Policy: Keep Last
             Reliability Policy: Reliable
-            Value: /perception/points/geometric
+            Value: /lidar
           Use Fixed Frame: true
           Use rainbow: true
           Value: true
@@ -641,14 +477,14 @@ Visualization Manager:
       Max Value: 1
       Median window: 5
       Min Value: 0
-      Name: Camera (left, rectified)
+      Name: Camera
       Normalize Range: true
       Topic:
         Depth: 2
         Durability Policy: Volatile
         History Policy: Keep Last
         Reliability Policy: Reliable
-        Value: /stereo/left/image_rect
+        Value: /camera/image_raw/image_color
       Value: true
     - Class: rviz_default_plugins/Image
       Enabled: true
@@ -663,6 +499,18 @@ Visualization Manager:
         History Policy: Keep Last
         Reliability Policy: Reliable
         Value: /perception/seg_vis
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: MPPI trajectories
+      Namespaces:
+        {}
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /trajectories
       Value: true
   Enabled: true
   Global Options:
@@ -729,24 +577,14 @@ Visualization Manager:
       Yaw: 5.765017032623291
     Saved: ~
 Window Geometry:
-  Camera (left, rectified):
+  Camera:
     collapsed: false
-  Displays:
-    collapsed: false
-  Height: 1122
+  Height: 616
   Hide Left Dock: false
   Hide Right Dock: false
-  QMainWindow State: 000000ff00000000fd0000000200000000000002640000040cfc0200000002fb00000028005300650067006d0065006e0074006100740069006f006e0020006f007600650072006c00610079010000003b000002030000002800fffffffb0000003000430061006d00650072006100200028006c006500660074002c002000720065006300740069006600690065006400290100000244000002030000002800ffffff00000001000002530000040cfc0200000005fb0000001e0054006f006f006c002000500072006f0070006500720074006900650073010000003b0000005c0000005c00fffffffb0000001200530065006c0065006300740069006f006e010000009d0000005c0000005c00fffffffb000000100044006900730070006c00610079007301000000ff00000265000000c700fffffffb0000000a00560069006500770073010000036a000000a0000000a000fffffffb0000000800540069006d00650100000410000000370000003700ffffff000002bd0000040c00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd00000001000000000000014000000212fc0200000002fb0000000c00430061006d006500720061010000003b000001060000002800fffffffb00000028005300650067006d0065006e0074006100740069006f006e0020006f007600650072006c006100790100000147000001060000002800ffffff000002210000021200000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Segmentation overlay:
     collapsed: false
-  Selection:
-    collapsed: false
-  Time:
-    collapsed: false
-  Tool Properties:
-    collapsed: false
-  Views:
-    collapsed: false
-  Width: 1920
-  X: 0
-  Y: 0
+  Width: 871
+  X: 107
+  Y: 64

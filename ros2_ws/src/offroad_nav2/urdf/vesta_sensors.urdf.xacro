@@ -1,17 +1,18 @@
 <?xml version="1.0"?>
-<!-- Sensor frames for the real car / CARLA (Webots has its own vesta.urdf with the same frame names).
-     base_link = rear axle centre. *_optical_frame: z forward, x right, y down. TODO(user): real mounts. -->
+<!-- Sensor frames for the real car. base_link = rear axle centre.
+     camera_optical_frame: z forward, x right, y down. -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="vesta">
-  <xacro:property name="baseline" value="0.20"/>
   <link name="base_link"/>
   <link name="base_footprint"/>
   <joint name="base_footprint_joint" type="fixed"><parent link="base_link"/><child link="base_footprint"/><origin xyz="0 0 -0.108"/></joint>
-  <xacro:macro name="cam" params="side y">
-    <link name="stereo_${side}_link"/>
-    <joint name="stereo_${side}_joint" type="fixed"><parent link="base_link"/><child link="stereo_${side}_link"/><origin xyz="1.55 ${y} 1.05"/></joint>
-    <link name="stereo_${side}_optical_frame"/>
-    <joint name="stereo_${side}_optical_joint" type="fixed"><parent link="stereo_${side}_link"/><child link="stereo_${side}_optical_frame"/><origin rpy="-1.5707963267948966 0 -1.5707963267948966"/></joint>
-  </xacro:macro>
-  <xacro:cam side="left" y="${baseline/2}"/>
-  <xacro:cam side="right" y="${-baseline/2}"/>
+  <link name="lidar_link"/>
+  <joint name="lidar_joint" type="fixed"><parent link="base_link"/><child link="lidar_link"/><origin xyz="0.71 0 1.38"/></joint>
+  <link name="camera_link"/>
+  <joint name="camera_joint" type="fixed"><parent link="base_link"/><child link="camera_link"/><origin xyz="1.45 0 1.15"/></joint>
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed"><parent link="camera_link"/><child link="camera_optical_frame"/><origin rpy="-1.5707963267948966 0 -1.5707963267948966"/></joint>
+  <link name="gps_link"/>
+  <joint name="gps_joint" type="fixed"><parent link="base_link"/><child link="gps_link"/><origin xyz="0.4 0 1.4"/></joint>
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed"><parent link="base_link"/><child link="imu_link"/><origin xyz="-0.3 0 0.5"/></joint>
 </robot>
